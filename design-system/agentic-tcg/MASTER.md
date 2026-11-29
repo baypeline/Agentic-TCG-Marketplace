@@ -1,5 +1,7 @@
 # Agentic TCG — 에이전트 거래와 카드 탐색
 
+2026-11-29 전체 웹 재구성 이후 현재 기준은 [Web PRODUCT.md](../../apps/web/PRODUCT.md)와 [Web DESIGN.md](../../apps/web/DESIGN.md)입니다. 아래 구조 설명은 이전 설계를 포함하며, 공통 순백·코랄·실제 카드 자료 보존 원칙만 이어집니다.
+
 랜딩의 최신 구조는 [랜딩 설계](pages/landing.md)를 우선 적용합니다. 아래의 기존 피카츄 비교·이브이 중심 랜딩 구조는 이전 설계이며, 검색·상세·색상·타이포그래피 규칙은 유지합니다.
 
 상태: 실행 Web에 적용. [Web README](../../apps/web/README.md)에 실행·SSR·검증 범위를 정리합니다. [이전 코랄 플레이룸](../../docs/design/archive/coral-playroom.html)은 보관용이며 현재 디자인 기준이 아닙니다.

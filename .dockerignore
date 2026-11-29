@@ -8,3 +8,7 @@
 **/data
 **/coverage
 **/*.log
+**/.impeccable/review
+**/.impeccable/mocks
+**/.impeccable/critique
+**/.impeccable/questions

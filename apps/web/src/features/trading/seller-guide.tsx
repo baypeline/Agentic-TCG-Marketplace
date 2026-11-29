@@ -5,7 +5,7 @@ import Link from 'next/link';
 import styled from '@emotion/styled';
 
 export function SellerProceedsNote({ currency = 'USDC' }: { currency?: Currency }) {
-  return <ProceedsNote><strong>판매 대금 안내</strong><p>현재 MVP에서는 구매자의 테스트 {currency}를 플랫폼 수납 지갑으로 받아요. 판매자 수익은 소유권 이전까지 완료된 Trade를 한 번씩 집계하며, 판매자 지갑으로 지급하거나 출금할 수 있는 {currency} 잔액이 아니에요.</p></ProceedsNote>;
+  return <ProceedsNote><strong>판매 대금 안내</strong><p>이 테스트 서비스의 판매 대금은 플랫폼 수납 지갑으로 들어가요. 판매 완료 금액은 거래 기록으로 확인할 수 있지만, 판매자 지갑으로 지급되거나 출금 가능한 {currency} 잔액으로 쌓이지는 않아요.</p></ProceedsNote>;
 }
 
 export function SellerGuide({ currency = 'USDC', live = false }: { currency?: Currency; live?: boolean }) {
@@ -20,5 +20,5 @@ export function SellerGuide({ currency = 'USDC', live = false }: { currency?: Cu
 const Guide = styled.section(({ theme }) => ({ borderTop: `1px solid ${theme.color.line}`, padding: '32px 0', '& h2': { fontSize: 24, fontWeight: 550, letterSpacing: '-.03em' } }));
 const GuideHeading = styled.div(({ theme }) => ({ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 16, '& p': { color: theme.color.muted, fontSize: 14, lineHeight: 1.8, marginTop: 10 }, '& a': { display: 'inline-flex', alignItems: 'center', minHeight: 44, color: theme.color.link, fontSize: 14, textUnderlineOffset: 4 } }));
 const Steps = styled.ol(({ theme }) => ({ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 24, listStylePosition: 'inside', margin: '28px 0', padding: 0, '& li': { color: theme.color.muted, fontSize: 13 }, '& h3': { display: 'inline', marginLeft: 6, fontSize: 15, color: theme.color.ink, fontWeight: 600 }, '& p': { marginTop: 10, lineHeight: 1.8 }, '@container browse (max-width:760px)': { gridTemplateColumns: 'repeat(2,minmax(0,1fr))' }, '@container browse (max-width:400px)': { gridTemplateColumns: 'minmax(0,1fr)', gap: 20 } }));
-const ProceedsNote = styled.div(({ theme }) => ({ borderLeft: `3px solid ${theme.color.input}`, padding: '4px 0 4px 16px', marginBlock: 20, '& strong': { fontSize: 14, color: theme.color.ink, fontWeight: 600 }, '& p': { color: theme.color.muted, fontSize: 13, lineHeight: 1.85, marginTop: 8, maxWidth: 850 } }));
+const ProceedsNote = styled.div(({ theme }) => ({ background: theme.color.soft, padding: '16px 20px', borderRadius: 12, marginBlock: 20, '& strong': { fontSize: 14, color: theme.color.ink, fontWeight: 600 }, '& p': { color: theme.color.muted, fontSize: 13, lineHeight: 1.85, marginTop: 8, maxWidth: 850 } }));
 const GuideNote = styled.p(({ theme }) => ({ fontSize: 12, color: theme.color.muted, lineHeight: 1.8, marginTop: 16 }));

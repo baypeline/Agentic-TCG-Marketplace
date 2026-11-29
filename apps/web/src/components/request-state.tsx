@@ -7,7 +7,7 @@ import { Button, ActionLink } from './ui';
 
 export function RequestState({ title, message, onRetry, compact = false, backHref = '/cards' }: { title: string; message: string; onRetry?: () => void; compact?: boolean; backHref?: string }) {
   const router = useRouter(); const [pending, startTransition] = useTransition();
-  return <State data-compact={compact || undefined}>{compact ? <h2>{title}</h2> : <h1>{title}</h1>}<p role="alert">{message}</p><Actions><Button disabled={pending} onClick={() => startTransition(() => { if (onRetry) onRetry(); else router.refresh(); })}>{pending ? '확인 중…' : '다시 시도'}</Button>{!compact && <ActionLink href={backHref}>카드 목록으로 돌아가기</ActionLink>}</Actions></State>;
+  return <State data-compact={compact || undefined}>{compact ? <h2>{title}</h2> : <h1>{title}</h1>}<p role="alert">{message}</p><Actions><Button disabled={pending} onClick={() => startTransition(() => { if (onRetry) onRetry(); else router.refresh(); })}>{pending ? '확인 중…' : '다시 시도'}</Button>{!compact && <ActionLink href={backHref}>{backHref === '/' ? '조건 다시 입력하기' : '카드 도감으로 돌아가기'}</ActionLink>}</Actions></State>;
 }
 export function NotFoundState() {
   return <State><h1>카드를 찾을 수 없습니다.</h1><p>카드 주소를 확인하거나 목록에서 다시 선택하세요.</p><ActionLink href="/cards">카드 목록으로 돌아가기</ActionLink></State>;

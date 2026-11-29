@@ -20,3 +20,13 @@ it('참고 가격과 외부 원본 통화를 구분하고 반복 데이터 배�
   const reference = renderUI(<CatalogView query="" items={[market]} />);
   expect(reference).toContain('4.2 EUR'); expect(reference).toContain('판본·환율 검증 필요'); expect(reference).not.toContain('4.2 USDC');
 });
+
+it('카드 도감은 참고 자료와 판매 매물을 구분하고 같은 이름의 판본을 식별할 수 있다', () => {
+  const alternate = { ...card, id: '00000000-0000-4000-8000-000000000099', cardNumber: '099', setCode: 'base2', language: 'KO' };
+  const html = renderUI(<CatalogView query="피카츄" items={[base, { ...base, card: alternate }]} />);
+  expect(html).toContain('<h1>카드 도감</h1>');
+  expect(html).toContain('판매가가 아닌 참고 자료');
+  expect(html).toContain('href="/recommendations?q=%ED%94%BC%EC%B9%B4%EC%B8%84"');
+  expect(html).toContain(`href="/cards/${alternate.id}?q=%ED%94%BC%EC%B9%B4%EC%B8%84"`);
+  expect(html).toMatch(/aria-label="[^"]*099 · KO[^"]*카드 정보 보기"/);
+});

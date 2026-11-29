@@ -1,92 +1,59 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode, type MouseEvent } from 'react';
-import { useWalletSession } from '../features/auth/use-wallet-session';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styled from '@emotion/styled';
-import { useTheme } from '@emotion/react';
 import { useQuery } from '@tanstack/react-query';
 import { demoStatusSchema } from '@tcg/contracts';
+import { useWalletSession } from '../features/auth/use-wallet-session';
+import { WalletLogin } from '../features/auth/wallet-login';
 import { AgentChat } from '../features/chat/agent-chat';
 import { useAgentPanelStore } from '../stores/agent-panel';
-import { WalletLogin } from '../features/auth/wallet-login';
 
+const links = [['/', '매물 제안'], ['/marketplace', '판매 매물'], ['/cards', '카드 도감'], ['/collection', '내 카드'], ['/activity', '거래 기록']] as const;
 export function AppShell({ children }: { children: ReactNode }) {
-  const { color } = useTheme();
   const pathname = usePathname();
   const wallet = useWalletSession();
   const demo = useQuery({ queryKey: ['demo-status'], queryFn: async () => { const response = await fetch('/api/demo'); if (!response.ok) throw new Error('Unavailable'); return demoStatusSchema.parse(await response.json()); }, staleTime: Infinity, retry: false });
   const chatOpen = useAgentPanelStore(state => state.chatOpen);
   const setChatOpen = useAgentPanelStore(state => state.setChatOpen);
-  const isLanding = pathname === '/';
   const chatToggle = useRef<HTMLButtonElement>(null);
-  const moreMenu = useRef<HTMLDetailsElement>(null);
-  const browse = useRef<HTMLDivElement>(null);
   useEffect(() => { void useAgentPanelStore.persist?.rehydrate(); }, []);
-  useEffect(() => { if (browse.current) browse.current.scrollTop = 0; }, [pathname]);
-  useEffect(() => {
-    const dismiss = (event: PointerEvent) => { if (moreMenu.current?.open && event.target instanceof Node && !moreMenu.current.contains(event.target)) moreMenu.current.open = false; };
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && moreMenu.current?.open) { moreMenu.current.open = false; moreMenu.current.querySelector('summary')?.focus(); } };
-    document.addEventListener('pointerdown', dismiss); document.addEventListener('keydown', escape);
-    return () => { document.removeEventListener('pointerdown', dismiss); document.removeEventListener('keydown', escape); };
-  }, []);
-  function followInternalLink(event: MouseEvent<HTMLElement>) {
-    const link = event.target instanceof Element ? event.target.closest('a') : null;
-    if (chatOpen && link?.getAttribute('href')?.startsWith('/') && window.matchMedia('(max-width:899px)').matches) closeChat();
-  }
   function closeChat() { setChatOpen(false); chatToggle.current?.focus({ preventScroll: true }); }
+  function followLink(event: MouseEvent<HTMLElement>) {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (chatOpen && link?.getAttribute('href')?.startsWith('/') && window.matchMedia('(max-width:899px)').matches) setChatOpen(false);
+  }
   function toggleChat() {
-    if (chatOpen) { closeChat(); return; }
-    setChatOpen(true);
-    requestAnimationFrame(() => document.getElementById('agent-message')?.focus({ preventScroll: true }));
+    if (chatOpen) return closeChat();
+    setChatOpen(true); requestAnimationFrame(() => document.getElementById('agent-message')?.focus({ preventScroll: true }));
   }
   return <>
     <SkipLink href={chatOpen ? '#agent-message' : '#main-content'}>{chatOpen ? '대화 입력으로 바로가기' : '본문으로 바로가기'}</SkipLink>
-    <Header onClick={followInternalLink}><HeaderInner data-chat-open={chatOpen}><Brand href="/" aria-label="Agentic TCG 홈">
-      <svg width="30" height="36" viewBox="0 0 30 36" fill="none" aria-hidden="true"><rect x="1" y="6" width="21" height="28" rx="2" stroke={color.ink} /><rect x="8" y="1" width="21" height="28" rx="2" fill={color.coral} /><path d="m18.5 9 5 6-5 6-5-6 5-6Z" stroke={color.surface} strokeWidth="1.5" /></svg>
-      Agentic TCG</Brand><AccountArea><WalletLogin /></AccountArea><Navigation aria-label="주요 메뉴"><Link href={isLanding ? '/cards' : '/'}>{isLanding ? <>마켓<NavDetail> 둘러보기</NavDetail></> : '홈'}</Link><ChatToggle ref={chatToggle} type="button" aria-controls="agent-panel" aria-expanded={chatOpen} onClick={toggleChat}>에이전트 {chatOpen ? '닫기' : '열기'}</ChatToggle></Navigation>
+    <Header onClick={followLink}><DemoBar><div><span>{demo.data?.paymentChain === 'maroo' ? 'Maroo Testnet · tOKRW' : demo.data?.paymentChain === 'base-sepolia' ? 'Base Sepolia · 테스트 USDC' : '테스트넷 거래 체험'}</span><Link href="/guide">제안은 로그인 없이 · 이용 안내</Link></div></DemoBar><HeaderInner>
+      <Brand href="/" aria-label="Agentic TCG 홈"><svg width="26" height="32" viewBox="0 0 30 36" fill="none" aria-hidden="true"><rect x="1" y="6" width="21" height="28" rx="2" stroke="currentColor" /><rect x="8" y="1" width="21" height="28" rx="2" fill="#B6404B" /><path d="m18.5 9 5 6-5 6-5-6 5-6Z" stroke="#FFFFFF" strokeWidth="1.5" /></svg>Agentic TCG</Brand>
+      <Navigation aria-label="서비스 메뉴">{links.map(([href, label]) => <Link key={href} href={href} aria-current={(href === '/' ? pathname === '/' || pathname === '/recommendations' : pathname === href || href === '/cards' && pathname.startsWith('/cards/')) ? 'page' : undefined}>{label}</Link>)}</Navigation>
+      <WalletLogin /><ChatToggle ref={chatToggle} type="button" aria-controls="agent-panel" aria-expanded={chatOpen} onClick={toggleChat}>{chatOpen ? '상담 닫기' : '에이전트 상담'}</ChatToggle>
     </HeaderInner></Header>
-    <Workspace data-chat-open={chatOpen}><BrowsePane ref={browse} id="browse-pane">
-    {!isLanding && <ServiceNav aria-label="서비스 메뉴"><ServiceNavInner>{[['/cards', '카드 검색'], ['/marketplace', '매물'], ['/collection', '내 카드'], ['/agent', '에이전트 설정']].map(([href, label]) => <Link key={href} href={href!} aria-current={(pathname === href || href === '/agent' && pathname === '/agent/wallet' || href === '/cards' && pathname.startsWith('/cards/')) ? 'page' : undefined}>{label}</Link>)}<MoreMenu ref={moreMenu}><summary aria-label="추가 메뉴">더보기</summary><MoreLinks>{[['/activity', '거래 내역'], ['/rwa', 'NFT 관리'], ['/agent/logs', '에이전트 로그']].map(([href, label]) => <Link key={href} href={href!} aria-current={pathname === href ? 'page' : undefined} onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}>{label}</Link>)}</MoreLinks></MoreMenu></ServiceNavInner></ServiceNav>}
-    <PageFrame key={wallet.data?.user?.userId ?? 'anonymous'} id="main-content" tabIndex={-1}>{children}</PageFrame>
-    <Footer id="data-guide"><FooterBrand>Agentic TCG</FooterBrand><details><summary>서비스 안내</summary>
-      <p>영어판의 한국어 이름은 포켓몬 종명 표기이며, 한국어판은 원문 이름을 표시합니다. 해외 참고 시세는 제공자의 집계·판매 희망 가격으로, 한국어판 실거래가와 다를 수 있습니다.</p>
-      <p>이 서비스는 테스트넷에서 실행되며, 매물·가격·보관 기록에는 시연용 데이터가 포함돼요. 구매하면 {demo.data?.paymentChain === 'maroo' ? 'Maroo Testnet tOKRW' : 'Base Sepolia 테스트 USDC'}와 NFT가 실제로 이동합니다. NFT 이전은 NFT 매물에만 해당해요.</p>
-      <p>실물 카드의 보관·감정·배송은 제공하지 않으며, 인출 기능은 절차를 체험하는 용도예요. 참고 가격은 실제 시세나 체결가를 보장하지 않아요. {demo.data?.paymentChain === 'maroo' ? 'tOKRW 참고 가격은 시연용 기준으로, 원화 실거래가를 뜻하지 않아요.' : 'USD 기준 추정가는 1 USD ≈ 1 USDC로 표시하며 판본·보존 상태를 보정하지 않습니다.'} ‘화면 미리보기’의 기록은 예시입니다.</p>
-    </details></Footer></BrowsePane><ChatPane onClick={followInternalLink} inert={!chatOpen} aria-hidden={!chatOpen}><AgentChat key={wallet.data?.user?.userId ?? 'anonymous'} onClose={closeChat} /></ChatPane></Workspace>
+    <Workspace data-chat-open={chatOpen}><BrowsePane id="browse-pane" onClick={followLink}><PageFrame key={wallet.data?.user?.userId ?? 'anonymous'} id="main-content" tabIndex={-1}>{children}</PageFrame>
+      <Footer><FooterIntro><strong>Agentic TCG</strong><p>원하는 카드와 조건을 잇는 거래 경험.</p></FooterIntro><FooterLinks aria-label="도움말과 관리"><Link href="/guide">이용 안내</Link><Link href="/agent">구매 준비</Link><Link href="/rwa">NFT 관리</Link></FooterLinks><Scope>테스트넷 시연 데이터가 포함돼요. 실물 카드의 보관·감정·배송은 제공하지 않아요. 일반 카드의 소유 기록과 NFT 이전은 구분됩니다. <Link href="/guide#demo-scope">체험 범위 확인</Link></Scope></Footer>
+    </BrowsePane><ChatPane onClick={followLink} inert={!chatOpen} aria-hidden={!chatOpen}><AgentChat key={wallet.data?.user?.userId ?? 'anonymous'} onClose={closeChat} /></ChatPane></Workspace>
   </>;
 }
 
 const SkipLink = styled.a(({ theme }) => ({ position: 'fixed', top: -80, left: 16, zIndex: 100, padding: 12, color: theme.color.surface, background: theme.color.ink, '&:focus': { top: 8 } }));
-const Header = styled.header(({ theme }) => ({ position: 'sticky', top: 0, zIndex: 20, height: 72, background: theme.color.canvas, borderBottom: `1px solid ${theme.color.line}`, '@media(max-width:639px)': { height: 112 } }));
-const HeaderInner = styled.div({ maxWidth: 1280, margin: '0 auto', padding: '0 32px', minHeight: 71, display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto auto', alignItems: 'center', gap: 20, '@media(max-width:639px)': { gridTemplateColumns: 'minmax(0,1fr) auto', padding: '8px 20px', minHeight: 111, gap: '4px 12px' } });
-const Brand = styled(Link)(({ theme }) => ({ display: 'flex', alignItems: 'center', gap: 10, color: theme.color.ink, fontSize: 19, fontWeight: 650, textDecoration: 'none', whiteSpace: 'nowrap', '@media(max-width:639px)': { fontSize: 16, gap: 7 } }));
-const Navigation = styled.nav(({ theme }) => ({ display: 'flex', alignItems: 'center', gap: 24, '& a': { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: 44, minHeight: 44, color: theme.color.ink, fontSize: 14, fontWeight: 650, textDecoration: 'none', padding: '12px 0', '&[aria-current=page]': { textDecoration: 'underline', textUnderlineOffset: 8 }, '&:hover': { textDecoration: 'underline' } }, '@media(max-width:639px)': { gridColumn: '1 / -1', width: '100%', justifyContent: 'space-between', gap: 8, '& a': { fontSize: 13 } } }));
-const ChatToggle = styled.button(({ theme }) => ({ minHeight: 44, padding: '8px 14px', border: `1px solid ${theme.color.line}`, borderRadius: 6, background: theme.color.surface, color: theme.color.ink, fontSize: 13, whiteSpace: 'nowrap', '@media(max-width:639px)': { paddingInline: 10, fontSize: 12 } }));
-const AccountArea = styled.div({ justifySelf: 'end', minWidth: 0 });
-const MoreMenu = styled.details(({ theme }) => ({ position: 'relative', flexShrink: 0, '& summary': { cursor: 'pointer', minHeight: 52, minWidth: 52, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, color: theme.color.ink, listStyle: 'none', '&::-webkit-details-marker': { display: 'none' } }, '&[open] summary': { color: theme.color.primary } }));
-const MoreLinks = styled.div(({ theme }) => ({ position: 'absolute', top: '100%', right: 0, zIndex: 30, minWidth: 170, display: 'grid', padding: 8, background: theme.color.surface, border: `1px solid ${theme.color.line}`, borderRadius: 8, boxShadow: '0 8px 24px rgba(36,33,45,.08)', '& a': { paddingInline: 12, border: 0 } }));
-const NavDetail = styled.span({ '@media(max-width:639px)': { display: 'none' } });
-const Workspace = styled.div(({ theme }) => ({
-  display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 0px', height: 'calc(100dvh - 72px)', minHeight: 0, overflow: 'hidden',
-  transition: `grid-template-columns ${theme.motion.panel} ${theme.motion.ease}`,
-  '&[data-chat-open=true]': { gridTemplateColumns: 'minmax(0,1fr) 360px' },
-  '@media(max-width:899px)': { gridTemplateColumns: 'minmax(0,1fr)', '&[data-chat-open=true]': { gridTemplateColumns: 'minmax(0,1fr)' }, '&[data-chat-open=true] > #browse-pane': { visibility: 'hidden', pointerEvents: 'none' } },
-  '@media(max-width:639px)': { height: 'calc(100dvh - 112px)' },
-  '@media(prefers-reduced-motion:reduce)': { transition: 'none' },
-}));
-const ChatPane = styled.div(({ theme }) => ({
-  minWidth: 0, minHeight: 0, overflow: 'hidden', opacity: 0, visibility: 'hidden', transform: 'translateX(20px)',
-  transition: `opacity ${theme.motion.standard} ease, transform ${theme.motion.panel} ${theme.motion.ease}, visibility 0s linear ${theme.motion.panel}`,
-  '& > aside': { width: 360 },
-  '[data-chat-open=true] > &': { opacity: 1, visibility: 'visible', transform: 'translateX(0)', transitionDelay: '0s' },
-  '@media(max-width:899px)': { gridArea: '1 / 1', transform: 'translateX(12px)', '& > aside': { width: '100%', borderLeft: 0 } },
-  '@media(prefers-reduced-motion:reduce)': { transform: 'none', transition: 'none' },
-}));
-const BrowsePane = styled.div({ minWidth: 0, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', containerType: 'inline-size', containerName: 'browse', scrollPaddingTop: 80, '@media(max-width:899px)': { gridArea: '1 / 1' } });
-const ServiceNav = styled.nav(({ theme }) => ({ position: 'sticky', top: 0, zIndex: 10, background: theme.color.surface, borderBottom: `1px solid ${theme.color.line}` }));
-const ServiceNavInner = styled.div(({ theme }) => ({ display: 'flex', gap: 24, width: '100%', maxWidth: 1280, margin: '0 auto', minHeight: 52, padding: '0 32px', overflow: 'visible',  '& a': { display: 'inline-flex', alignItems: 'center', flexShrink: 0, minHeight: 52, color: theme.color.muted, fontSize: 13, textDecoration: 'none', whiteSpace: 'nowrap', borderBottom: '2px solid transparent' }, '& a[aria-current=page]': { color: theme.color.ink, borderBottomColor: theme.color.ink }, '& a:hover': { color: theme.color.link }, '@media(max-width:639px)': { paddingInline: 12, gap: 0, justifyContent: 'space-between', '& > a': { fontSize: 12, paddingInline: 5 } } }));
-const PageFrame = styled.main({ maxWidth: 1280, margin: '0 auto', padding: '32px 32px 48px', minHeight: 'calc(100svh - 190px)', '&:focus': { outline: 'none' }, '@media(max-width:639px)': { padding: '28px 20px 40px' } });
-const Footer = styled.footer(({ theme }) => ({ width: 'calc(100% - 64px)', maxWidth: 1216, margin: '0 auto', padding: '28px 0 36px', borderTop: `1px solid ${theme.color.line}`, color: theme.color.muted, fontSize: 13, display: 'flex', justifyContent: 'space-between', gap: 32, '& summary': { cursor: 'pointer', minHeight: 44, paddingBlock: 10, color: theme.color.ink }, '& details': { maxWidth: 700 }, '& p': { marginTop: 10 }, '@media(max-width:639px)': { width: 'calc(100% - 40px)', display: 'block' } }));
-const FooterBrand = styled.strong(({ theme }) => ({ color: theme.color.ink, fontSize: 16, paddingTop: 8 }));
+const Header = styled.header(({ theme }) => ({ position: 'sticky', top: 0, zIndex: 20, background: theme.color.surface, borderBottom: `1px solid ${theme.color.line}` }));
+const DemoBar = styled.div(({ theme }) => ({ background: theme.color.soft, '& > div': { maxWidth: 1280, margin: '0 auto', padding: '5px 32px', minHeight: 28, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, fontSize: 11, color: theme.color.link }, '& a': { color: 'inherit', textDecoration: 'none', paddingBlock: 3 }, '@media(max-width:639px)': { '& > div': { paddingInline: 20, fontSize: 10, gap: 8 } } }));
+const HeaderInner = styled.div({ maxWidth: 1280, margin: '0 auto', padding: '0 32px', minHeight: 76, display: 'grid', gridTemplateColumns: 'auto minmax(0,1fr) auto auto', alignItems: 'center', gap: 20, '@media(max-width:1099px)': { gap: 12 }, '@media(max-width:899px)': { padding: '10px 20px 0', gridTemplateColumns: 'minmax(0,1fr) auto auto', gap: '4px 10px' } });
+const Brand = styled(Link)(({ theme }) => ({ display: 'inline-flex', alignItems: 'center', gap: 9, color: theme.color.ink, fontSize: 18, fontWeight: 650, letterSpacing: '-.02em', textDecoration: 'none', whiteSpace: 'nowrap', '@media(max-width:1099px)': { fontSize: 16 }, '@media(max-width:479px)': { fontSize: 14, gap: 6, '& svg': { width: 22 } } }));
+const Navigation = styled.nav(({ theme }) => ({ display: 'flex', justifyContent: 'center', alignItems: 'stretch', gap: 20, minWidth: 0, '& a': { display: 'inline-flex', alignItems: 'center', minHeight: 76, color: theme.color.muted, fontSize: 13, textDecoration: 'none', whiteSpace: 'nowrap', borderBottom: '2px solid transparent', '&[aria-current=page]': { color: theme.color.ink, borderBottomColor: theme.color.primary, fontWeight: 600 }, '&:hover': { color: theme.color.link } }, '@media(max-width:1099px)': { gap: 14, '& a': { fontSize: 12 } }, '@media(max-width:899px)': { gridRow: 2, gridColumn: '1 / -1', justifyContent: 'space-between', gap: 20, overflowX: 'auto', '& a': { minHeight: 44, fontSize: 12 } } }));
+const ChatToggle = styled.button(({ theme }) => ({ minHeight: 44, padding: '8px 12px', border: `1px solid ${theme.color.input}`, borderRadius: 6, background: theme.color.surface, color: theme.color.ink, fontSize: 12, whiteSpace: 'nowrap', '&[aria-expanded=true]': { color: theme.color.link, borderColor: theme.color.primary }, '@media(max-width:479px)': { paddingInline: 8, fontSize: 11 } }));
+const Workspace = styled.div(({ theme }) => ({ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 0px', alignItems: 'start', minHeight: 'calc(100dvh - 110px)', '&[data-chat-open=true]': { gridTemplateColumns: 'minmax(0,1fr) 380px' }, transition: `grid-template-columns ${theme.motion.panel} ${theme.motion.ease}`, '@media(max-width:899px)': { display: 'block', '&[data-chat-open=true] > #browse-pane': { display: 'none' } }, '@media(prefers-reduced-motion:reduce)': { transition: 'none' } }));
+const BrowsePane = styled.div({ minWidth: 0, containerType: 'inline-size', containerName: 'browse' });
+const ChatPane = styled.div({ minWidth: 0, width: '100%', overflow: 'hidden', visibility: 'hidden', position: 'sticky', top: 110, height: 'calc(100dvh - 110px)', '& > aside': { width: 380, height: '100%' }, '[data-chat-open=true] > &': { visibility: 'visible' }, '@media(max-width:899px)': { display: 'none', top: 142, height: 'calc(100dvh - 142px)', '[data-chat-open=true] > &': { display: 'block' }, '& > aside': { width: '100%', borderLeft: 0 } } });
+const PageFrame = styled.main({ maxWidth: 1280, margin: '0 auto', padding: '40px 32px 56px', minHeight: 'calc(100svh - 320px)', '&:focus': { outline: 'none' }, '@media(max-width:639px)': { padding: '28px 20px 40px' } });
+const Footer = styled.footer(({ theme }) => ({ maxWidth: 1216, margin: '0 auto', padding: '28px 0 32px', borderTop: `1px solid ${theme.color.line}`, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, width: 'calc(100% - 64px)', '@media(max-width:639px)': { width: 'calc(100% - 40px)', gridTemplateColumns: 'minmax(0,1fr)' } }));
+const FooterIntro = styled.div(({ theme }) => ({ '& strong': { fontSize: 17, fontWeight: 600 }, '& p': { marginTop: 6, color: theme.color.muted, fontSize: 12 } }));
+const FooterLinks = styled.nav(({ theme }) => ({ display: 'flex', justifyContent: 'end', flexWrap: 'wrap', gap: 24, '& a': { display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 13, color: theme.color.ink }, '@media(max-width:639px)': { justifyContent: 'start', gap: 20 } }));
+const Scope = styled.p(({ theme }) => ({ gridColumn: '1 / -1', color: theme.color.muted, fontSize: 12, lineHeight: 1.8, maxWidth: 850, '& a': { color: theme.color.link } }));

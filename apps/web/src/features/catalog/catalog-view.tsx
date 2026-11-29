@@ -4,19 +4,19 @@ import Link from 'next/link';
 import Form from 'next/form';
 import styled from '@emotion/styled';
 import { CardImage } from '../../components/card-image';
-import { getCardDisplayName, formatSet, formatUsdc, getReferencePrice, eligibilityLabels, getValuationLabel, type CatalogItem } from '../../lib/formatters';
+import { getCardDisplayName, formatAttribute, formatSet, formatUsdc, getReferencePrice, eligibilityLabels, getValuationLabel, type CatalogItem } from '../../lib/formatters';
 
 export function CatalogView({ items, query }: { items: CatalogItem[]; query: string }) {
-  return <CatalogLayout>
-    <SearchHeader><Title>카드 검색</Title>
+  return <><PageHeader><h1>카드 도감</h1><p>카드의 그림과 판본, 참고 시세를 살펴보세요. 실제 판매 중인 매물은 따로 확인할 수 있어요.</p><Link href={query ? `/recommendations?${new URLSearchParams({ q: query })}` : "/recommendations"}>조건에 맞는 매물 제안 받기</Link></PageHeader><CatalogLayout>
+    <SearchHeader><Title>이름으로 찾기</Title>
       <SearchForm action="/cards" role="search"><label htmlFor="query">카드 이름</label><SearchBox><SearchInput key={query} id="query" name="q" defaultValue={query} maxLength={200} placeholder="한국어 또는 영문" /><SearchButton type="submit" aria-label="카드 검색"><SearchIcon viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="1.7" /><path d="m16 16 4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></SearchIcon></SearchButton></SearchBox></SearchForm>
       {query && <ClearLink href="/cards">검색 초기화</ClearLink>}
     </SearchHeader>
-    <Results><ResultBar><h2 id="results-heading">{query ? `“${query}” 검색 결과` : '카드 둘러보기'}</h2><ResultCount>{items.length}종 조회</ResultCount></ResultBar>
+    <Results><ResultBar><h2 id="results-heading">{query ? `“${query}” 검색 결과` : '도감에 등록된 카드'}</h2><ResultCount>{items.length}종 조회</ResultCount></ResultBar>
     <section aria-labelledby="results-heading">{items.length ? <Grid>{items.map((item, index) => <CardTile key={item.card.id} item={item} query={query} priority={index < 4} />)}</Grid> : <Empty><h3>검색 결과가 없습니다.</h3><p>다른 이름으로 검색하거나 검색 조건을 초기화하세요.</p><Link href="/cards">검색 초기화</Link></Empty>}</section>
-    <ScopeNote>한 번에 최대 20종을 조회합니다. 원하는 카드가 보이지 않으면 이름으로 검색하세요.</ScopeNote>
+    <ScopeNote>도감의 가격은 판매가가 아닌 참고 자료예요. 한 번에 최대 20종을 조회하며, 원하는 카드가 보이지 않으면 이름으로 검색해 주세요.</ScopeNote>
     </Results>
-  </CatalogLayout>;
+  </CatalogLayout></>;
 }
 
 function CardTile({ item, query, priority }: { item: CatalogItem; query: string; priority: boolean }) {
@@ -26,9 +26,9 @@ function CardTile({ item, query, priority }: { item: CatalogItem; query: string;
   const referenceOnly=card.catalogRole==='REFERENCE'&&!available&&!reference;
   const label = available ? getValuationLabel(valuation) : reference ? '해외 참고 시세' : '평가 정보';
   const amount = available ? formatUsdc(valuation.estimatedPrice, valuation.currency) : reference ? `${reference.originalAmount} ${reference.originalCurrency}` : item.valuationFailed ? '가격 조회 실패' : '평가 자료 부족';
-  return <Tile href={`/cards/${card.id}${query ? `?${new URLSearchParams({ q: query })}` : ''}`} aria-label={`${getCardDisplayName(card)} 상세 보기`}>
+  return <Tile href={`/cards/${card.id}${query ? `?${new URLSearchParams({ q: query })}` : ''}`} aria-label={`${getCardDisplayName(card)} · ${formatSet(card.setCode)} · ${card.cardNumber} · ${card.language} · ${formatAttribute(card.edition)} · ${formatAttribute(card.condition)} 카드 정보 보기`}>
     <CardImage card={card} priority={priority} /><TileText><h3>{getCardDisplayName(card)}</h3><CardMeta>{formatSet(card.setCode)} / {card.cardNumber}<span>{card.language}</span></CardMeta>
-      <PriceLine title={!available && reference ? eligibilityLabels[reference.eligibility] : undefined}><span>{referenceOnly?'한국어판':label}</span><strong>{referenceOnly?'카드 정보 보기':amount}</strong></PriceLine>
+      <PriceLine title={!available && reference ? eligibilityLabels[reference.eligibility] : undefined}><span>{referenceOnly?'한국어판 카드 정보':label}</span><strong>{referenceOnly?'카드 정보 보기':amount}</strong></PriceLine>
       {item.valuationFailed && reference && <Secondary>평가 정보 조회 실패</Secondary>}
       {item.pricesFailed && !available && <Secondary>참고 시세 조회 실패</Secondary>}
       {reference && !available && ['STALE_PRICE', 'STALE_FX', 'VARIANT_MISMATCH'].includes(reference.eligibility) && <Secondary>{eligibilityLabels[reference.eligibility]}</Secondary>}
@@ -37,10 +37,11 @@ function CardTile({ item, query, priority }: { item: CatalogItem; query: string;
   </Tile>;
 }
 
+const PageHeader = styled.header(({ theme }) => ({ marginBottom: 40, maxWidth: 760, '& h1': { fontSize: 'clamp(30px,3.2vw,42px)', fontWeight: 600, letterSpacing: '-.03em', lineHeight: 1.25 }, '& p': { marginTop: 16, color: theme.color.muted, fontSize: 16, lineHeight: 1.8 }, '& a': { display: 'inline-flex', alignItems: 'center', minHeight: 44, marginTop: 12, color: theme.color.link, fontSize: 14, textUnderlineOffset: 4 } }));
 const CatalogLayout = styled.div({ display: 'grid', gridTemplateColumns: '200px minmax(0,1fr)', gap: 56, paddingTop: 12, '@container browse (max-width:720px)': { gridTemplateColumns: 'minmax(0,1fr)', gap: 28 }, '@media(max-width:1023px)': { gap: 36 }, '@media(max-width:767px)': { gridTemplateColumns: 'minmax(0,1fr)', gap: 28, paddingTop: 0 } });
 const Results = styled.div({ minWidth: 0 });
 const SearchHeader = styled.aside({ position: 'sticky', top: 80, alignSelf: 'start', minWidth: 0, '@container browse (max-width:720px)': { position: 'static' }, '@media(max-width:767px)': { position: 'static' } });
-const Title = styled.h1({ fontSize: 26, fontWeight: 600, letterSpacing: '-.035em', marginBottom: 32, '@media(max-width:767px)': { marginBottom: 20 } });
+const Title = styled.h2({ fontSize: 18, fontWeight: 600, letterSpacing: '-.02em', marginBottom: 20 });
 const SearchForm = styled(Form)({ '& label': { display: 'block', fontSize: 13, marginBottom: 8 } });
 const SearchBox = styled.div(({ theme }) => ({ display: 'flex', alignItems: 'center', gap: 4, borderBottom: `1px solid ${theme.color.input}`, '&:focus-within': { borderBottomColor: theme.color.focus } }));
 const SearchIcon = styled.svg({ width: 20, height: 20 });

@@ -4,7 +4,7 @@ import { CatalogView } from '../../features/catalog/catalog-view';
 import { RequestState } from '../../components/request-state';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: '카드 검색' };
+export const metadata: Metadata = { title: '카드 도감' };
 
 export default async function Cards({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const params = await searchParams;

@@ -28,7 +28,7 @@ it.each(['LISTED', 'RESERVED'] as const)('소유 상태 %s에서는 새 판매 �
 
 it('보유 카드가 없거나 이미지가 없어도 다음 행동과 카드 정보를 표시한다', () => {
   const empty = renderUI(<LiveCollection items={[]} cards={[]} renderSale={() => null} />);
-  expect(empty).toContain('href="/cards"');
+  expect(empty).toContain('href="/recommendations"');
   const missingImage = renderUI(<LiveCollection items={[item]} cards={demoCards} renderSale={() => null} />);
   expect(missingImage).toContain('이미지 없음');
   expect(missingImage).toContain('피카츄');

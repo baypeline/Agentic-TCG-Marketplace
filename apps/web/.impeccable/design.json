@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T04:05:24.462202+00:00",
+  "title": "Design System: Agentic TCG",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "canvas",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(50% 0.0000 89.88)",
+          "oklch(62% 0.0000 89.88)",
+          "oklch(74% 0.0000 89.88)",
+          "oklch(86% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink",
+        "tonalRamp": [
+          "oklch(15% 0.0085 296.23)",
+          "oklch(26% 0.0147 296.23)",
+          "oklch(38% 0.0215 296.23)",
+          "oklch(50% 0.0227 296.23)",
+          "oklch(62% 0.0227 296.23)",
+          "oklch(74% 0.0227 296.23)",
+          "oklch(86% 0.0127 296.23)",
+          "oklch(95% 0.0045 296.23)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "muted",
+        "tonalRamp": [
+          "oklch(15% 0.0091 303.67)",
+          "oklch(26% 0.0158 303.67)",
+          "oklch(38% 0.0232 303.67)",
+          "oklch(50% 0.0244 303.67)",
+          "oklch(62% 0.0244 303.67)",
+          "oklch(74% 0.0244 303.67)",
+          "oklch(86% 0.0137 303.67)",
+          "oklch(95% 0.0049 303.67)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0572 18.46)",
+          "oklch(26% 0.0991 18.46)",
+          "oklch(38% 0.1448 18.46)",
+          "oklch(50% 0.1524 18.46)",
+          "oklch(62% 0.1524 18.46)",
+          "oklch(74% 0.1524 18.46)",
+          "oklch(86% 0.0854 18.46)",
+          "oklch(95% 0.0305 18.46)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "primary-hover",
+        "tonalRamp": [
+          "oklch(15% 0.0530 17.72)",
+          "oklch(26% 0.0918 17.72)",
+          "oklch(38% 0.1342 17.72)",
+          "oklch(50% 0.1413 17.72)",
+          "oklch(62% 0.1413 17.72)",
+          "oklch(74% 0.1413 17.72)",
+          "oklch(86% 0.0791 17.72)",
+          "oklch(95% 0.0283 17.72)"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "link",
+        "tonalRamp": [
+          "oklch(15% 0.0464 14.55)",
+          "oklch(26% 0.0804 14.55)",
+          "oklch(38% 0.1175 14.55)",
+          "oklch(50% 0.1237 14.55)",
+          "oklch(62% 0.1237 14.55)",
+          "oklch(74% 0.1237 14.55)",
+          "oklch(86% 0.0693 14.55)",
+          "oklch(95% 0.0247 14.55)"
+        ]
+      },
+      "coral": {
+        "role": "primary",
+        "displayName": "coral",
+        "tonalRamp": [
+          "oklch(15% 0.0583 19.33)",
+          "oklch(26% 0.1010 19.33)",
+          "oklch(38% 0.1477 19.33)",
+          "oklch(50% 0.1554 19.33)",
+          "oklch(62% 0.1554 19.33)",
+          "oklch(74% 0.1554 19.33)",
+          "oklch(86% 0.0870 19.33)",
+          "oklch(95% 0.0311 19.33)"
+        ]
+      },
+      "soft": {
+        "role": "primary",
+        "displayName": "soft",
+        "tonalRamp": [
+          "oklch(15% 0.0049 17.38)",
+          "oklch(26% 0.0084 17.38)",
+          "oklch(38% 0.0123 17.38)",
+          "oklch(50% 0.0129 17.38)",
+          "oklch(62% 0.0129 17.38)",
+          "oklch(74% 0.0129 17.38)",
+          "oklch(86% 0.0072 17.38)",
+          "oklch(95% 0.0026 17.38)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "line",
+        "tonalRamp": [
+          "oklch(15% 0.0032 308.36)",
+          "oklch(26% 0.0056 308.36)",
+          "oklch(38% 0.0082 308.36)",
+          "oklch(50% 0.0087 308.36)",
+          "oklch(62% 0.0087 308.36)",
+          "oklch(74% 0.0087 308.36)",
+          "oklch(86% 0.0048 308.36)",
+          "oklch(95% 0.0017 308.36)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "input",
+        "tonalRamp": [
+          "oklch(15% 0.0141 304.20)",
+          "oklch(26% 0.0244 304.20)",
+          "oklch(38% 0.0356 304.20)",
+          "oklch(50% 0.0375 304.20)",
+          "oklch(62% 0.0375 304.20)",
+          "oklch(74% 0.0375 304.20)",
+          "oklch(86% 0.0210 304.20)",
+          "oklch(95% 0.0075 304.20)"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "success",
+        "tonalRamp": [
+          "oklch(15% 0.0355 161.75)",
+          "oklch(26% 0.0615 161.75)",
+          "oklch(38% 0.0899 161.75)",
+          "oklch(50% 0.0946 161.75)",
+          "oklch(62% 0.0946 161.75)",
+          "oklch(74% 0.0946 161.75)",
+          "oklch(86% 0.0530 161.75)",
+          "oklch(95% 0.0189 161.75)"
+        ]
+      },
+      "success-bg": {
+        "role": "neutral",
+        "displayName": "success-bg",
+        "tonalRamp": [
+          "oklch(15% 0.0071 157.87)",
+          "oklch(26% 0.0123 157.87)",
+          "oklch(38% 0.0180 157.87)",
+          "oklch(50% 0.0190 157.87)",
+          "oklch(62% 0.0190 157.87)",
+          "oklch(74% 0.0190 157.87)",
+          "oklch(86% 0.0106 157.87)",
+          "oklch(95% 0.0038 157.87)"
+        ]
+      },
+      "warning": {
+        "role": "neutral",
+        "displayName": "warning",
+        "tonalRamp": [
+          "oklch(15% 0.0403 66.83)",
+          "oklch(26% 0.0699 66.83)",
+          "oklch(38% 0.1022 66.83)",
+          "oklch(50% 0.1075 66.83)",
+          "oklch(62% 0.1075 66.83)",
+          "oklch(74% 0.1075 66.83)",
+          "oklch(86% 0.0602 66.83)",
+          "oklch(95% 0.0215 66.83)"
+        ]
+      },
+      "warning-bg": {
+        "role": "neutral",
+        "displayName": "warning-bg",
+        "tonalRamp": [
+          "oklch(15% 0.0195 94.09)",
+          "oklch(26% 0.0337 94.09)",
+          "oklch(38% 0.0493 94.09)",
+          "oklch(50% 0.0519 94.09)",
+          "oklch(62% 0.0519 94.09)",
+          "oklch(74% 0.0519 94.09)",
+          "oklch(86% 0.0291 94.09)",
+          "oklch(95% 0.0104 94.09)"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "error",
+        "tonalRamp": [
+          "oklch(15% 0.0598 7.85)",
+          "oklch(26% 0.1037 7.85)",
+          "oklch(38% 0.1516 7.85)",
+          "oklch(50% 0.1595 7.85)",
+          "oklch(62% 0.1595 7.85)",
+          "oklch(74% 0.1595 7.85)",
+          "oklch(86% 0.0893 7.85)",
+          "oklch(95% 0.0319 7.85)"
+        ]
+      },
+      "error-bg": {
+        "role": "neutral",
+        "displayName": "error-bg",
+        "tonalRamp": [
+          "oklch(15% 0.0062 3.65)",
+          "oklch(26% 0.0108 3.65)",
+          "oklch(38% 0.0158 3.65)",
+          "oklch(50% 0.0166 3.65)",
+          "oklch(62% 0.0166 3.65)",
+          "oklch(74% 0.0166 3.65)",
+          "oklch(86% 0.0093 3.65)",
+          "oklch(95% 0.0033 3.65)"
+        ]
+      },
+      "demo": {
+        "role": "neutral",
+        "displayName": "demo",
+        "tonalRamp": [
+          "oklch(15% 0.0147 292.37)",
+          "oklch(26% 0.0255 292.37)",
+          "oklch(38% 0.0372 292.37)",
+          "oklch(50% 0.0392 292.37)",
+          "oklch(62% 0.0392 292.37)",
+          "oklch(74% 0.0392 292.37)",
+          "oklch(86% 0.0220 292.37)",
+          "oklch(95% 0.0078 292.37)"
+        ]
+      },
+      "demo-bg": {
+        "role": "neutral",
+        "displayName": "demo-bg",
+        "tonalRamp": [
+          "oklch(15% 0.0041 297.62)",
+          "oklch(26% 0.0071 297.62)",
+          "oklch(38% 0.0103 297.62)",
+          "oklch(50% 0.0109 297.62)",
+          "oklch(62% 0.0109 297.62)",
+          "oklch(74% 0.0109 297.62)",
+          "oklch(86% 0.0061 297.62)",
+          "oklch(95% 0.0022 297.62)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "display",
+        "purpose": "홈의 짧은 두 줄 제목."
+      },
+      "headline": {
+        "displayName": "headline",
+        "purpose": "매물 화면의 페이지 제목."
+      },
+      "title": {
+        "displayName": "title",
+        "purpose": "매물 이름."
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "전역 본문."
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "입력 라벨."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-artwork",
+        "value": "drop-shadow(0 3px 5px #24212D18)",
+        "purpose": "실제 카드 이미지의 CSS filter. 타일 프레임에는 적용하지 않는다."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast",
+        "value": "150ms",
+        "purpose": "조작의 색 전환."
+      },
+      {
+        "name": "standard",
+        "value": "220ms",
+        "purpose": "연결된 카드 이미지 반응."
+      },
+      {
+        "name": "panel",
+        "value": "280ms",
+        "purpose": "상담 패널 그리드 전환."
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "카드와 패널 전환. reduced-motion에서는 변형과 전환을 줄인다."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "640px"
+      },
+      {
+        "name": "tablet",
+        "value": "960px"
+      },
+      {
+        "name": "chat-layout",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "공통 주요 조작.",
+      "html": "<button class=\"ds-primary\">예산 저장</button>",
+      "css": ".ds-primary{font-family:var(--font-pretendard),\"Pretendard Variable\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;min-height:48px;padding:10px 24px;border:0;border-radius:6px;background:#B6404B;color:#FFFFFF;font-weight:700;cursor:pointer;transition:background-color 150ms ease}.ds-primary:hover:not(:disabled){background:#9F3440}.ds-primary:disabled{opacity:.65;cursor:default}.ds-primary:focus-visible{outline:3px solid #B6404B;outline-offset:4px}"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "텍스트 링크보다 강조된 보조 이동.",
+      "html": "<a class=\"ds-secondary\" href=\"#\">매물 제안 받기</a>",
+      "css": ".ds-secondary{font-family:var(--font-pretendard),\"Pretendard Variable\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid #897F97;border-radius:6px;background:#FFFFFF;color:#8B303E;font-weight:650;text-decoration:none;transition:background-color 150ms ease}.ds-secondary:hover{background:#FFF3F3}.ds-secondary:focus-visible{outline:3px solid #B6404B;outline-offset:4px}"
+    },
+    {
+      "name": "Condition Input",
+      "kind": "input",
+      "refersTo": "input-condition",
+      "description": "눈에 보이는 라벨을 갖춘 조건 입력.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-query\">찾는 카드</label><input id=\"ds-query\" placeholder=\"예: 치라미, 피카츄\" /></div>",
+      "css": ".ds-field{font-family:var(--font-pretendard),\"Pretendard Variable\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;color:#24212D;max-width:300px}.ds-field label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}.ds-field input{width:100%;min-width:0;height:50px;padding:10px 12px;border:1px solid #897F97;border-radius:6px;background:#FFFFFF;color:#24212D;font:inherit;font-size:15px;caret-color:#B6404B}.ds-field input::placeholder{color:#6B6574}.ds-field input:focus-visible{outline:3px solid #B6404B;outline-offset:4px}"
+    },
+    {
+      "name": "Neutral Badge",
+      "kind": "chip",
+      "refersTo": "badge-neutral",
+      "description": "짧은 메타데이터를 표시하는 비조작 배지.",
+      "html": "<span class=\"ds-badge\">일반 매물</span>",
+      "css": ".ds-badge{font-family:var(--font-pretendard),\"Pretendard Variable\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;display:inline-flex;align-items:center;padding:3px 8px;border-radius:4px;font-size:12px;font-weight:650;line-height:1.6;max-width:100%;background:#FFFFFF;color:#24212D}"
+    },
+    {
+      "name": "Service Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "선택된 위치는 글자색·밑줄·aria-current로 표시.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"서비스 메뉴\"><a href=\"#\" aria-current=\"page\">매물 제안</a><a href=\"#\">판매 매물</a><a href=\"#\">카드 도감</a></nav>",
+      "css": ".ds-nav{font-family:var(--font-pretendard),\"Pretendard Variable\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;display:flex;gap:20px;overflow-x:auto}.ds-nav a{display:inline-flex;align-items:center;min-height:76px;white-space:nowrap;border-bottom:2px solid transparent;color:#6B6574;font-size:13px;text-decoration:none;transition:color 150ms ease}.ds-nav a[aria-current=page]{color:#24212D;border-bottom-color:#B6404B;font-weight:600}.ds-nav a:hover{color:#8B303E}.ds-nav a:focus-visible{outline:3px solid #B6404B;outline-offset:4px}@media(max-width:899px){.ds-nav a{min-height:44px;font-size:12px}}"
+    },
+    {
+      "name": "Offer Information",
+      "kind": "card",
+      "refersTo": "offer-card",
+      "description": "실제 이미지 아래에 놓이는 매물 정보와 행동. 미리보기는 이미지 요청 없이 정보 구조만 표시.",
+      "html": "<article class=\"ds-offer\"><p class=\"ds-meta\">한국어판 · 일반 매물</p><h3><a href=\"#\">카드 이름</a></h3><p class=\"ds-set\">세트 · #번호</p><div class=\"ds-price\"><span>판매가</span><strong>금액 · 통화</strong></div><a class=\"ds-detail\" href=\"#\">카드 상세 보기</a></article>",
+      "css": ".ds-offer{font-family:var(--font-pretendard),\"Pretendard Variable\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;max-width:320px;padding-top:16px;border-top:1px solid #E5E2E8;background:#FFFFFF;color:#24212D}.ds-offer p,.ds-offer h3{margin:0}.ds-meta{font-size:12px;color:#6B6574}.ds-offer h3{font-size:21px;font-weight:600;line-height:1.35;margin-top:4px}.ds-offer h3 a{color:#24212D;text-decoration:none}.ds-offer h3 a:hover{text-decoration:underline}.ds-set{font-size:13px;color:#6B6574;margin-top:4px!important}.ds-price{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:18px}.ds-price span{font-size:12px;color:#6B6574}.ds-price strong{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.ds-detail{display:inline-flex;align-items:center;min-height:44px;color:#8B303E;font-size:13px;margin-top:18px}.ds-detail:hover{text-decoration-thickness:2px}.ds-offer a:focus-visible{outline:3px solid #B6404B;outline-offset:4px}"
+    },
+    {
+      "name": "Purchase Readiness",
+      "kind": "custom",
+      "refersTo": "readiness",
+      "description": "구매 준비의 상태 설명과 다음 단계.",
+      "html": "<section class=\"ds-ready\"><div><strong>지갑 상태 확인 중</strong><p>지갑 잔액을 확인한 뒤 다음 단계를 안내해요.</p></div><a href=\"#\">구매 준비 안내</a></section>",
+      "css": ".ds-ready{font-family:var(--font-pretendard),\"Pretendard Variable\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:24px 0;border-block:1px solid #E5E2E8;color:#24212D;background:#FFFFFF}.ds-ready strong{font-size:20px;font-weight:600}.ds-ready p{font-size:13px;color:#6B6574;margin:4px 0 0;line-height:1.8}.ds-ready a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#8B303E}.ds-ready a:hover{text-decoration-thickness:2px}.ds-ready a:focus-visible{outline:3px solid #B6404B;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "컬렉터의 작업 공간",
+    "overview": "실제 카드 아트워크와 비교에 필요한 정보를 중심에 놓는다. 기존의 순백 배경·잉크색 본문·코랄 조작·로컬 Pretendard 정체성을 유지한다. 넓은 여백과 얇은 구분선으로 읽는 순서를 만들고, 제목·가격·판본·다음 행동의 위계를 분명하게 표현한다.\n\n사진을 대신하는 장식 이미지보다 실제 카드 이미지를 사용한다. 탐색, 상담, 구매 준비는 같은 시각 언어를 공유하며, 상태와 오류는 문장과 색을 함께 사용해 설명한다. 첫 구현의 화면 구성과 동작은 [.impeccable/surfaces/discovery.md](.impeccable/surfaces/discovery.md)에 기록한다.",
+    "keyCharacteristics": [
+      "순백 배경과 코랄 조작을 유지한다.",
+      "실제 카드 아트워크와 가격·판본 정보를 먼저 읽게 한다.",
+      "얇은 구분선과 여백으로 영역을 나눈다.",
+      "상태는 색과 읽을 수 있는 문장으로 함께 전달한다."
+    ],
+    "rules": [],
+    "dos": [
+      "**Do** 순백·잉크·코랄과 로컬 Pretendard를 유지한다.",
+      "**Do** 카드 이미지를 자르지 않고 실제 비율로 보여준다.",
+      "**Do** 판매가·참고 시세·평가 금액을 읽을 수 있는 라벨로 구분한다.",
+      "**Do** 상담을 연 뒤의 본문 폭과 키보드 포커스·reduced-motion을 확인한다.",
+      "**Do** 빈 상태와 실패 상태에서 조건 수정이나 다시 조회할 행동을 제공한다."
+    ],
+    "donts": [
+      "**Don't** 카드 타일에 장식용 색 매트나 반복되는 바깥 테두리를 추가한다.",
+      "**Don't** 상태를 색이나 배지만으로 설명한다.",
+      "**Don't** 긴 카드명·가격·식별자가 작은 화면의 가로 넘침을 만들게 한다.",
+      "**Don't** 초안 채우기·조회·로그인을 예약이나 결제가 완료된 모습으로 표현한다."
+    ]
+  }
+}
