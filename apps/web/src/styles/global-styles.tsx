@@ -7,7 +7,9 @@ export function GlobalStyles() { return <Global styles={globalStyles} />; }
 
 const globalStyles = css`
   * { box-sizing: border-box; }
-  html { min-height: 100%; scroll-padding-top: 160px; }
+  :root { --app-header-height: 77px; }
+  @media (max-width: 899px) { :root { --app-header-height: 103px; } }
+  html { min-height: 100%; scroll-padding-top: calc(var(--app-header-height) + 16px); }
   body { margin: 0; background: ${theme.color.canvas}; color: ${theme.color.ink};
     font-family: var(--font-pretendard), 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     font-size: 16px; line-height: 1.6; word-break: keep-all; min-height: 100dvh; }
