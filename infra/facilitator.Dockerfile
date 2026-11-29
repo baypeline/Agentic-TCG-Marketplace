@@ -15,8 +15,9 @@ RUN pnpm --filter @tcg/facilitator build
 
 FROM node:26-bookworm-slim
 WORKDIR /app/apps/facilitator
-COPY --from=build /app /app
-RUN mkdir /data && chown node:node /data
+COPY --from=build --chown=node:node /app /app
+RUN chmod -R u+rwX,go+rX /app && mkdir /data && chown node:node /data
 USER node
+RUN node -e "require('node:fs').accessSync('dist/server.js', require('node:fs').constants.R_OK)"
 EXPOSE 4022
 CMD ["node", "dist/server.js"]

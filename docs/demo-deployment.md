@@ -51,6 +51,10 @@ curl --fail https://atm.noonmaru.com/api/auth/session
 각 서비스에는 헬스 체크와 `restart: unless-stopped`를 적용한다. DB 초기화 서비스의 `Exited (0)`은 정상이다.
 Docker가 부팅 시 실행되면 장기 실행 서비스도 다시 시작한다. 헬스 체크는 실제 온체인 구매·잔액을 검증하지 않는다.
 
+Synology 빌드 컨텍스트의 파일 권한은 이미지 내부에서 `node` 사용자 소유권과 읽기·디렉터리 탐색 권한으로 정규화한다.
+이미지 빌드 마지막에 실제 `node` 사용자로 pnpm/실행 파일 접근도 검사한다. `pnpm-workspace.yaml: Permission denied`가
+발생한 이전 이미지는 아래 재배포 명령으로 다시 빌드한다. 호스트 파일 권한이나 DB 볼륨을 바꿀 필요는 없다.
+
 ```sh
 # 중지 (DB와 정산 원장 보존)
 sudo docker compose --env-file .env -f infra/demo.compose.yaml down
