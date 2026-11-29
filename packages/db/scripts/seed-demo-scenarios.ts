@@ -1,8 +1,8 @@
-import { loadEnvFile } from 'node:process';
+import { config } from 'dotenv';
 import { parseArgs } from 'node:util';
 import { createPrismaClient, seedDemoScenarios } from '../src/index.js';
 
-loadEnvFile(new URL('../../../.env', import.meta.url));
+config({ path: new URL('../../../.env', import.meta.url), quiet: true });
 if (!process.env.DATABASE_URL) throw new Error('루트 .env에 DATABASE_URL을 설정하세요.');
 const { values } = parseArgs({ options: { round: { type: 'string', default: 'default' } } });
 const prisma = createPrismaClient(process.env.DATABASE_URL);

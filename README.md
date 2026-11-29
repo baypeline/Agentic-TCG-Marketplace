@@ -7,9 +7,11 @@ Maroo Testnet tOKRW의 별도 DB·합성 가격·서버 서명·자체 퍼실리
 카드 NFT 발행·예치 판매·x402 원자적 구매·판매 대금 출금·인출 시뮬레이션은 [RWA 실행 가이드](docs/rwa.md)에 정리했습니다.
 카드 조회와 Trading·정책 예산·서버 실행·MCP x402 결제/체결 복구 기반을 제공합니다. 실제 LLM 구매·서명 실행기 주입은 남아 있으며 [현재 구현 범위](docs/decisions.md#현재-구현과-검증-범위)에 구분합니다.
 
+Synology에서 `atm.noonmaru.com`으로 실행하는 방법은 [마루 데모 배포 가이드](docs/demo-deployment.md)를 참고하세요.
+
 ## 빠른 시작
 
-Node.js 24 LTS, pnpm 12.9.1이 필요합니다. 아래 명령은 저장소 루트에서 실행합니다.
+Node.js 26, pnpm 12.9.1이 필요합니다. 아래 명령은 저장소 루트에서 실행합니다.
 
 ```powershell
 pnpm env:init

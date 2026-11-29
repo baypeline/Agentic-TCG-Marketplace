@@ -6,7 +6,7 @@ Core API가 `@tcg/trading`의 REST Plugin을 `/api`에 등록합니다. 인벤�
 
 ## 로컬 실행
 
-Node.js 24 LTS와 pnpm 12.9.1을 사용합니다. 루트 `.env`가 없다면 `pnpm env:init`을 실행하고 `pnpm install`을 실행합니다.
+Node.js 26과 pnpm 12.9.1을 사용합니다. 루트 `.env`가 없다면 `pnpm env:init`을 실행하고 `pnpm install`을 실행합니다.
 
 기본 `TRADING_DATA_SOURCE=mock`은 DB 없이 시연 재고 여섯 장을 사용합니다. 재시작하면 거래 상태가 초기화됩니다. 로컬 인증을 사용하려면 서로 다른 난수 토큰을 생성해 `.env`에 `DEMO_SELLER_TOKEN`, `DEMO_BUYER_TOKEN`으로 설정합니다. 각 토큰은 32자 이상이어야 합니다. 다음 명령을 두 번 실행해 생성할 수 있습니다.
 

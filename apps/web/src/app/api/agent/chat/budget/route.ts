@@ -1,14 +1,13 @@
+import { getAgentProxySecret, isAgentProxyRequestAllowed } from '../../../../../lib/agent-proxy-auth';
 import { NextRequest, NextResponse } from 'next/server';
-import { getLocalAgentSecret, isLoopbackHost, readLocalAgentUserId } from '@tcg/config/local-agent-auth';
+import { isLoopbackHost, readLocalAgentUserId } from '@tcg/config/local-agent-auth';
 import { agentBudgetActionSchema, agentBudgetResultSchema, idSchema } from '@tcg/contracts';
 
 export async function POST(request: NextRequest) {
-  const secret = getLocalAgentSecret(process.env.NODE_ENV, process.env.AGENT_LOCAL_SECRET);
-  const host = request.headers.get('host');
-  const origin = request.headers.get('origin');
+  const secret = getAgentProxySecret();
   const core = URL.parse(process.env.CORE_API_URL ?? 'http://127.0.0.1:4000');
   if (!secret || !core || !['http:', 'https:'].includes(core.protocol) || !isLoopbackHost(core.hostname)) return NextResponse.json({ message: '거래 연결 설정을 확인해 주세요.' }, { status: 503 });
-  if (!host || !isLoopbackHost(request.nextUrl.hostname) || (origin !== `http://${host}` && origin !== `https://${host}`)) return NextResponse.json({ message: '이 화면에서 보낸 요청만 처리합니다.' }, { status: 403 });
+  if (!isAgentProxyRequestAllowed(request)) return NextResponse.json({ message: '이 화면에서 보낸 요청만 처리합니다.' }, { status: 403 });
   const wallet = request.cookies.get('tcg_session')?.value;
   const token = wallet ?? request.cookies.get('tcg-local-agent')?.value;
   if (!token || (!wallet && !readLocalAgentUserId(token, secret))) return NextResponse.json({ message: '먼저 지갑으로 로그인하고 대화를 시작해 주세요.' }, { status: 401 });

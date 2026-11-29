@@ -1,0 +1,123 @@
+# Linux / Synology의 호스트 네트워크를 사용하는 마루 테스트넷 데모 배포.
+# 기존 로컬 데모의 loopback 인증 제한과 DB/퍼실리테이터 주소를 유지한다.
+name: agentic-tcg
+services:
+  postgres:
+    image: postgres:17-alpine
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?루트 .env 필요}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?루트 .env 필요}
+      POSTGRES_DB: ${POSTGRES_DB:?루트 .env 필요}
+      PGPORT: ${POSTGRES_PORT:?루트 .env 필요}
+    command: ['postgres', '-p', '${POSTGRES_PORT:?루트 .env 필요}', '-c', 'listen_addresses=127.0.0.1']
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  db-init:
+    image: agentic-tcg-demo-api:local
+    build:
+      context: ..
+      dockerfile: infra/demo.Dockerfile
+      target: api
+    network_mode: host
+    env_file: ../.env
+    environment:
+      NODE_ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ['pnpm', 'exec', 'tsx', '../../scripts/prepare-demo-db.mjs']
+    restart: 'no'
+
+  api:
+    image: agentic-tcg-demo-api:local
+    build:
+      context: ..
+      dockerfile: infra/demo.Dockerfile
+      target: api
+    init: true
+    network_mode: host
+    restart: unless-stopped
+    stop_grace_period: 60s
+    env_file: ../.env
+    environment:
+      NODE_ENV: development
+      API_HOST: 127.0.0.1
+      AUTH_WEB_ORIGIN: https://atm.noonmaru.com
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', 'node', '-e', 'fetch(`http://127.0.0.1:$${process.env.API_PORT}/health`).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))']
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
+
+  facilitator:
+    build:
+      context: ..
+      dockerfile: infra/facilitator.Dockerfile
+    init: true
+    network_mode: host
+    restart: unless-stopped
+    stop_grace_period: 60s
+    env_file: .env.facilitator
+    environment:
+      NODE_ENV: production
+      FACILITATOR_HOST: 127.0.0.1
+      FACILITATOR_DATA_DIR: /data
+      FACILITATOR_PAYER_REGISTRY_URL: http://127.0.0.1:${API_PORT:?루트 .env 필요}/internal/facilitator/payers/check
+    volumes:
+      - settlement_data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'node', '-e', 'fetch(`http://127.0.0.1:$${process.env.FACILITATOR_PORT}/health`).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))']
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/demo.Dockerfile
+      target: web
+    init: true
+    network_mode: host
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      NODE_ENV: production
+      HOSTED_DEMO_ENABLED: 'true'
+      AUTH_WEB_ORIGIN: https://atm.noonmaru.com
+      NEXT_TELEMETRY_DISABLED: '1'
+    depends_on:
+      api:
+        condition: service_healthy
+      facilitator:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'node', '-e', 'fetch(`http://127.0.0.1:$${process.env.PORT}/api/auth/session`).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))']
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+volumes:
+  postgres_data:
+    name: agentic-tcg_postgres_data
+  settlement_data:
+    name: agentic-tcg-facilitator_settlement_data

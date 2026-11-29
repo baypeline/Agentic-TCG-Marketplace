@@ -105,7 +105,7 @@ Agent가 현재 활성 매물 중 최저가를 조회하고, 자신에게 허용
 | 구분 | 기술 |
 | --- | --- |
 | 언어 | TypeScript |
-| 런타임 | Node.js 24 LTS |
+| 런타임 | Node.js 26 |
 | Web | Next.js 16, React 19 |
 | Backend | Fastify 5 |
 | Agent | OpenAI Agents SDK, OpenAI API |

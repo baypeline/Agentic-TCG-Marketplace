@@ -1,5 +1,6 @@
+import { getAgentProxySecret, isAgentProxyRequestAllowed } from '../../../../lib/agent-proxy-auth';
 import { NextRequest, NextResponse } from 'next/server';
-import { createLocalAgentToken, getLocalAgentSecret, isLoopbackHost, readLocalAgentUserId } from '@tcg/config/local-agent-auth';
+import { createLocalAgentToken, isLoopbackHost, readLocalAgentUserId } from '@tcg/config/local-agent-auth';
 import { idSchema } from '@tcg/contracts';
 
 const sessionPath = '/api/agent/sessions';
@@ -10,15 +11,13 @@ function error(status: number, message: string) {
 }
 
 export async function POST(request: NextRequest) {
-  const secret = getLocalAgentSecret(process.env.NODE_ENV, process.env.AGENT_LOCAL_SECRET);
+  const secret = getAgentProxySecret();
   const coreUrl = URL.parse(process.env.CORE_API_URL ?? 'http://127.0.0.1:4000');
   if (!secret || !coreUrl || !['http:', 'https:'].includes(coreUrl.protocol) || !isLoopbackHost(coreUrl.hostname)) {
     return error(503, '로컬 에이전트 연결 설정을 확인해 주세요.');
   }
 
-  const origin = request.headers.get('origin');
-  const host = request.headers.get('host');
-  if (!isLoopbackHost(request.nextUrl.hostname) || !host || (origin !== `http://${host}` && origin !== `https://${host}`)) {
+  if (!isAgentProxyRequestAllowed(request)) {
     return error(403, '이 웹 화면에서 보낸 요청만 처리할 수 있습니다.');
   }
 

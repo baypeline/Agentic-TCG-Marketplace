@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 RUN npm install -g pnpm@12.9.1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -13,7 +13,7 @@ COPY apps/facilitator/tsconfig*.json apps/facilitator/
 COPY apps/facilitator/src apps/facilitator/src
 RUN pnpm --filter @tcg/facilitator build
 
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app/apps/facilitator
 COPY --from=build /app /app
 RUN mkdir /data && chown node:node /data
