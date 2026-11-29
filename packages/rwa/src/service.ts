@@ -14,8 +14,9 @@ export function withWalletLock<T>(address: string, work: () => Promise<T>): Prom
 }
 function rowId(key: string) { const h = createHash('sha256').update(key).digest('hex'); return `${h.slice(0,8)}-${h.slice(8,12)}-4${h.slice(13,16)}-8${h.slice(17,20)}-${h.slice(20,32)}`; }
 const deny = () => new AppError('FORBIDDEN', '이 NFT를 처리할 지갑 권한이 없습니다.', 403);
-export function createRwaService({ prisma, deployment, deployBlock, buyerKey, operatorKey, buyerUserId, sellerUserId, rpcUrl, releaseQuote, resolveWallet, resolveUserId }: {
+export function createRwaService({ prisma, deployment, deployBlock, buyerKey, operatorKey, buyerUserId, sellerUserId, rpcUrl, releaseQuote, resolveWallet, resolveUserId, assertSynced }: {
   prisma: PrismaClient; deployment: RwaDeployment; deployBlock: bigint; buyerKey: Hex; operatorKey: Hex; buyerUserId: string; sellerUserId: string; rpcUrl?: string; resolveWallet?: (userId:string)=>Promise<PrivateKeyAccount|null>; resolveUserId?: (address:string)=>Promise<string|null>; releaseQuote?: (userId:string,agentId:string,quoteId:string)=>Promise<unknown>;
+  assertSynced?: () => void;
 }) {
   const buyer = privateKeyToAccount(buyerKey), operator = privateKeyToAccount(operatorKey);
   if (operator.address.toLowerCase() !== deployment.quoteSigner.toLowerCase() || buyer.address === operator.address) throw new Error('RWA wallet configuration mismatch');
@@ -121,6 +122,7 @@ export function createRwaService({ prisma, deployment, deployBlock, buyerKey, op
       const inputHash = keccak256(toBytes(JSON.stringify({ kind, input })));
       const previous = await prisma.rwaAction.findUnique({ where: { id: requestId } });
       if (previous) { if (previous.userId !== userId || previous.inputHash !== inputHash) throw new AppError('IDEMPOTENCY_CONFLICT', '요청 키가 다른 작업에 사용됐습니다.',409); return completeAction(requestId); }
+      assertSynced?.();
       // Persist a claim before signing. A hash-less claim is never automatically resubmitted.
       await prisma.rwaAction.create({ data: { id: requestId, userId, inputHash, status: 'PREPARING' } });
       let to = deployment.nft, data: Hex;
@@ -168,6 +170,7 @@ export function createRwaService({ prisma, deployment, deployBlock, buyerKey, op
     sync, action, deployment,
     async status(userId:string,id:string) { const row=await prisma.rwaAction.findUnique({where:{id}}); if(!row||row.userId!==userId)throw deny(); return completeAction(id); },
     async view(userId:string) {
+      assertSynced?.();
       await sync(); const account=await wallet(userId); if(!account)throw deny();
       const assets=await prisma.rwaAsset.findMany({include:{listings:true,redemptions:true}});
       const cards=await prisma.cardVariant.findMany({where:{id:{in:assets.map(a=>a.cardVariantId)}},include:{localizedNames:true}});
@@ -176,6 +179,7 @@ export function createRwaService({ prisma, deployment, deployBlock, buyerKey, op
     },
     async requirements(quote: { id:string; inventoryItemId:string; listingId:string; amount:string; expiresAt:Date }, auth:{userId:string}, policy:{id:string;version:number}):Promise<PaymentRequirements|null> {
       const mapping=await prisma.rwaListing.findUnique({where:{id:quote.listingId},include:{asset:true}}); if(!mapping)return null;
+      assertSynced?.();
       const live=await chain.readContract({address:deployment.market,abi:cardMarketplaceAbi,functionName:'listings',args:[BigInt(mapping.chainListingId)]});
       if(live[4]!==1||live[2]!==BigInt(quote.amount))throw new AppError('LISTING_UNAVAILABLE','온체인 매물 상태나 가격이 변경됐습니다.',409);
       const account=await wallet(auth.userId); if(!account)throw deny();
